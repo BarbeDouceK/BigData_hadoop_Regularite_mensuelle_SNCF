@@ -2,6 +2,31 @@
 - PIRRAKU Chayanne
 - LOUERAT Baptiste
 
+# DataProfiler - exo de cours
+- Création de notre Writable
+  - time : String
+  - retardSecondes : Long
+- Construction du Mapper
+  - write les bon champs
+    - key : tripId
+    - value : RetardWritable
+  - Sécurité pour chaque champ
+    - J'aurais pu functionnaliser/factoriser le code un peu mieux que ça 
+- Driver
+  - Utilise bien les bon args[]
+  - Appelle le Reducer de base
+
+- Contrôle des données
+  - Ajouts des compteurs
+  - lignes sautés ignorées par le mapper
+
+- Build + Packetage + déploiement de notre fat jar sur hdfs hadoop-runner
+- [root@hadoop-runner /]# hadoop jar /programs/regularite_mensuelle_sncf-1.0-jar-with-dependencies.jar /dataprofiler/real_time_updates_with_malformed_records.csv /dataprofiler/output
+- [root@hadoop-runner /]# hdfs dfs -cat /dataprofiler/output/part-r-00000
+- Hé la je vois bien que les résultats sont pas vraiment comme je les attendais :'()
+- TODO : Revoir ça
+
+
 ## Chaîne de Traitement des Retards
 
 ### Pré-requis
@@ -17,7 +42,7 @@ mvn clean package
 ### Données simulées (exemple)
 - `trips.csv` : `trip_id,route_id,other`
 - `real_time_updates.csv` : `trip_id,scheduled_time,actual_time`
-  - format horaire attendu : `HH:mm:ss`
+  - format horaire attendu : `HH:mm:ss` | `String`
 
 ### Exécution
 ```bash
